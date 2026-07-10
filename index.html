@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>植物性・無添加ふりかけの科学的解析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap');
+        
+        :root {
+            --bg-primary: #fdfbf7;
+            --text-main: #4a3f35;
+            --accent-warm: #d97706;
+            --accent-soft: #a78bfa;
+            --sage: #6b705c;
+            --terracotta: #b5838d;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(217, 119, 6, 0.1);
+        }
+
+        .nav-link.active {
+            border-bottom: 2px solid var(--accent-warm);
+            color: var(--accent-warm);
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Chosen Palette: 和みの植物 (Nagomi Plant Palette) - ウォームニュートラルを基調とした、落ち着いた自然派の色使い -->
+
+    <!-- Application Structure Plan: 
+        1. ナビゲーション: 4つの主要セクション（原材料、旨味の科学、市場基準、レシピ）へのアクセスを提供。
+        2. Hero: レポートの核となる「海のものを使わない贅沢」を宣言。
+        3. 原材料探索（Interactive Cards）: 4つのカテゴリーを視覚化。
+        4. 旨味のラボ（Data Viz）: 乾しいたけの温度管理によるグアニル酸の変化をグラフ化し、科学的根拠を提示。
+        5. 市場チェックリスト（Toggle Interface）: 消費者が実際にラベルを見る際の助けとなるツール。
+        6. 調製黄金比（Dynamic Chart）: ドライ型とウェット型の配合を動的に比較。
+    -->
+
+    <nav class="sticky top-0 z-50 bg-white/90 border-b border-orange-100 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center">
+            <div class="text-xl font-bold text-amber-800 flex items-center gap-2">
+                <span>🌱</span> 植物性ふりかけ解析ポータル
+            </div>
+            <div class="hidden md:flex gap-6 text-sm">
+                <a href="#materials" class="nav-link">主要原材料</a>
+                <a href="#umami" class="nav-link">旨味の科学</a>
+                <a href="#market" class="nav-link">市場選定基準</a>
+                <a href="#recipe" class="nav-link">調製黄金比</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-orange-50 to-stone-100">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="text-amber-700 font-bold tracking-widest text-sm uppercase">Science of Plant-Based Furikake</span>
+            <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-6 leading-tight">陸上植物だけで創り出す<br>「完全無添加」の深い味わい</h1>
+            <p class="text-lg text-stone-600 leading-relaxed mb-8">
+                魚介類や海藻を一切使用せず、化学調味料にも頼らない。陸上の生態系がもたらす栄養学的な特性と分子科学的な「旨味の相乗効果」を解明し、究極のふりかけを設計します。
+            </p>
+            <div class="flex justify-center gap-4">
+                <div class="px-6 py-3 bg-amber-700 text-white rounded-full shadow-lg hover:bg-amber-800 transition">探索を開始する</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- Section: Materials -->
+        <section id="materials" class="scroll-mt-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 flex items-center gap-3">
+                    <span class="bg-amber-100 p-2 rounded-lg">🥜</span> 主要原材料システム
+                </h2>
+                <p class="text-stone-600 max-w-3xl">
+                    ふりかけの土台となるのは、単なる味付けではなく「食感」と「持続的なコク」です。レポートで特定された4つのカテゴリーは、それぞれが異なる栄養学的役割と物理的質感を担い、互いに補完し合うことで魚介類に負けない満足感を実現します。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all border-b-4 border-amber-600">
+                    <div class="text-3xl mb-4">🌰</div>
+                    <h3 class="font-bold text-lg mb-2">高機能性種実類</h3>
+                    <p class="text-sm text-stone-500 mb-4">白ごま、えごま、ナッツ</p>
+                    <ul class="text-xs space-y-2 text-stone-600">
+                        <li>・セサミンによる抗酸化活性</li>
+                        <li>・咀嚼時の破砕音（テクスチャー）</li>
+                        <li>・脂質による香気成分の保持</li>
+                    </ul>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all border-b-4 border-sage">
+                    <div class="text-3xl mb-4">🌾</div>
+                    <h3 class="font-bold text-lg mb-2">組織化植物タンパク</h3>
+                    <p class="text-sm text-stone-500 mb-4">大豆ミート、セイタン</p>
+                    <ul class="text-xs space-y-2 text-stone-600">
+                        <li>・魚肉・獣肉様の咀嚼弾力</li>
+                        <li>・多孔質構造による調味液の保持</li>
+                        <li>・高タンパク質（約30〜40％）</li>
+                    </ul>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all border-b-4 border-terracotta">
+                    <div class="text-3xl mb-4">🌿</div>
+                    <h3 class="font-bold text-lg mb-2">機能性乾燥野菜</h3>
+                    <p class="text-sm text-stone-500 mb-4">赤しそ、カブの葉</p>
+                    <ul class="text-xs space-y-2 text-stone-600">
+                        <li>・アントシアニン、ビタミンC</li>
+                        <li>・鮮烈な色彩（視覚的訴求）</li>
+                        <li>・揮発性香気による先立ち風味</li>
+                    </ul>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-all border-b-4 border-stone-500">
+                    <div class="text-3xl mb-4">🍄</div>
+                    <h3 class="font-bold text-lg mb-2">真菌類・発酵源</h3>
+                    <p class="text-sm text-stone-500 mb-4">乾しいたけ、酵母</p>
+                    <ul class="text-xs space-y-2 text-stone-600">
+                        <li>・強力な旨味（5'-グアニル酸）</li>
+                        <li>・ビタミンB群の補給</li>
+                        <li>・チーズに似た濃厚なコク</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Umami Science -->
+        <section id="umami" class="scroll-mt-20 bg-amber-50/50 rounded-3xl p-8 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">旨味の分子科学的代替</h2>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        「海のもの」を使わずに圧倒的な旨味を創り出す鍵は、<strong>グルタミン酸（アミノ酸）</strong>と<strong>グアニル酸（核酸）</strong>の結合にあります。乾しいたけには、5℃の低温でじっくりと戻すことにより、酵素反応でグアニル酸を劇的に増加させる特性があります。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm">
+                            <div class="bg-amber-100 text-amber-700 p-2 rounded-full font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold">5℃冷水復元（低温戻し）</h4>
+                                <p class="text-xs text-stone-500">ホスファターゼによる分解を抑え、グアニル酸を最大化させます。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm">
+                            <div class="bg-amber-100 text-amber-700 p-2 rounded-full font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold">段階的加熱による失活</h4>
+                                <p class="text-xs text-stone-500">60℃〜80℃へ加熱し、酵素を失活させて旨味成分を固定します。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-inner">
+                    <h4 class="text-center font-bold mb-4 text-sm text-stone-500">水戻し温度によるグアニル酸生成量の比較（推定倍率）</h4>
+                    <div class="chart-container">
+                        <canvas id="umamiChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-[10px] text-center text-stone-400">※レポート内の数値に基づき視覚化。5℃での復元は温水（60℃以上）に対して約320倍の蓄積効率を示します。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Market Guide -->
+        <section id="market" class="scroll-mt-20">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold mb-4">市販品選定のスクリーニング</h2>
+                <p class="text-stone-600">「植物性」の表示があっても、隠れた添加物や海藻成分が含まれている場合があります。ラベルのミクロな成分分析を行うためのチェックリストです。</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl overflow-hidden shadow-xl">
+                <div class="flex border-b border-stone-200">
+                    <button onclick="switchTab('check')" id="tab-check" class="flex-1 py-4 font-bold text-amber-700 bg-amber-50">成分検査項目</button>
+                    <button onclick="switchTab('model')" id="tab-model" class="flex-1 py-4 font-bold text-stone-400 hover:text-amber-600 transition">推奨モデル</button>
+                </div>
+                <div id="content-check" class="tab-content active p-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 border-l-4 border-red-400 bg-red-50/30 rounded-r-xl">
+                            <div>
+                                <h4 class="font-bold">海洋資源（海のもの）</h4>
+                                <p class="text-xs text-stone-500 italic">魚介類、海苔、わかめ、昆布エキスなど</p>
+                            </div>
+                            <span class="text-red-500 font-bold">排除 ❌</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 border-l-4 border-red-400 bg-red-50/30 rounded-r-xl">
+                            <div>
+                                <h4 class="font-bold">旨味補強添加物</h4>
+                                <p class="text-xs text-stone-500 italic">アミノ酸等、たん白加水分解物、酵母エキス</p>
+                            </div>
+                            <span class="text-red-500 font-bold">排除 ❌</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 border-l-4 border-green-500 bg-green-50/30 rounded-r-xl">
+                            <div>
+                                <h4 class="font-bold">許容可能な旨味源</h4>
+                                <p class="text-xs text-stone-500 italic">有機本醸造醤油、生味噌、天日塩、乾しいたけ</p>
+                            </div>
+                            <span class="text-green-600 font-bold">許容 ✅</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="content-model" class="tab-content p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-4 bg-stone-50 rounded-xl">
+                            <h5 class="font-bold text-amber-800 mb-2">①伝統的塩蔵赤しそ</h5>
+                            <p class="text-xs leading-relaxed text-stone-500">原材料が「赤しそ、塩、梅酢」のみ。100％オーガニックな陸上の酸味。</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-xl">
+                            <h5 class="font-bold text-amber-800 mb-2">②小麦グルテン発酵</h5>
+                            <p class="text-xs leading-relaxed text-stone-500">セイタンを醤油で煮詰めたもの。動物性原料を一切使わない重厚なコク。</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-xl">
+                            <h5 class="font-bold text-amber-800 mb-2">③台湾式植物肉</h5>
+                            <p class="text-xs leading-relaxed text-stone-500">大豆タンパクを主原料に、物理的な熱処理で繊維状に仕上げた製品。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Recipes -->
+        <section id="recipe" class="scroll-mt-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4">調製における黄金比率</h2>
+                <p class="text-stone-600 mb-8">
+                    家庭で作成する際の「システム1：ドライそぼろ型」と「システム2：しっとりウェット型」の配合バランスを可視化しました。用途に合わせて最適なバランスを選択してください。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Recipe 1 -->
+                    <div class="glass-card p-6 rounded-3xl">
+                        <h3 class="font-bold text-center mb-6 text-amber-900 border-b pb-2">ドライそぼろ型：旨味シナジー</h3>
+                        <div class="chart-container">
+                            <canvas id="dryRecipeChart"></canvas>
+                        </div>
+                        <div class="mt-6 p-4 bg-white/50 rounded-xl text-xs space-y-2">
+                            <p><strong>特徴:</strong> 水分活性を0.3以下に抑え、長期保存が可能。</p>
+                            <p><strong>ポイント:</strong> 大豆ミートを3回ボイルして臭みを除去し、醤油のグルタミン酸を多孔質構造に吸着させます。</p>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="glass-card p-6 rounded-3xl">
+                        <h3 class="font-bold text-center mb-6 text-emerald-900 border-b pb-2">しっとりウェット型：伝統的えごま</h3>
+                        <div class="chart-container">
+                            <canvas id="wetRecipeChart"></canvas>
+                        </div>
+                        <div class="mt-6 p-4 bg-white/50 rounded-xl text-xs space-y-2">
+                            <p><strong>特徴:</strong> エゴマケトンの芳香と白梅酢の色素固定を活かしたソフトタイプ。</p>
+                            <p><strong>ポイント:</strong> 仕上げに一瞬だけオイルコーティングすることで、香りの散逸を防ぎます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-800 text-stone-400 py-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-sm mb-4 italic">「海洋性資源を介さない味覚の構築は、植物科学と伝統知恵の融合によって達成される。」</p>
+            <div class="w-16 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <p class="text-[10px] uppercase tracking-widest">© 2024 Plant-Based Umami Research Laboratory</p>
+        </div>
+    </footer>
+
+    <!-- Visualization & Content Choices: 
+        1. 旨味生成の比較 -> Bar Chart (Chart.js): 低温戻しの圧倒的優位性を視覚化。
+        2. ドライ/ウェット配合比 -> Doughnut Chart (Chart.js): 各素材の重量配分を直感的に理解。
+        3. 市場選定 -> Tab-switching Interface: 異なる情報レイヤー（検査 vs 推奨例）を整理。
+        4. 素材カテゴリー -> Interactive Grid: Tailwindによるレスポンシブなカードデザイン。
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.remove('text-amber-700', 'bg-amber-50', 'font-bold');
+                el.classList.add('text-stone-400');
+            });
+
+            document.getElementById('content-' + tabName).classList.add('active');
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.remove('text-stone-400');
+            activeTab.classList.add('text-amber-700', 'bg-amber-50', 'font-bold');
+        }
+
+        // Charts Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, font: { size: 10 }, padding: 15 }
+                    }
+                }
+            };
+
+            // Umami Chart
+            new Chart(document.getElementById('umamiChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['温水(60℃)', '常温(20℃)', '低温(5℃)'],
+                    datasets: [{
+                        label: 'グアニル酸蓄積効率(相対値)',
+                        data: [1, 40, 320],
+                        backgroundColor: ['#e7e5e4', '#fbbf24', '#d97706'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    ...chartOptions,
+                    scales: {
+                        y: { 
+                            type: 'logarithmic',
+                            ticks: { callback: (val) => val + '倍' }
+                        }
+                    }
+                }
+            });
+
+            // Dry Recipe Chart
+            new Chart(document.getElementById('dryRecipeChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['大豆ミート(40%)', '混合ごま(25%)', 'しいたけ粉(15%)', '有機醤油(12%)', 'その他(8%)'],
+                    datasets: [{
+                        data: [40, 25, 15, 12, 8],
+                        backgroundColor: ['#d97706', '#fcd34d', '#78350f', '#451a03', '#a1a1aa'],
+                        hoverOffset: 15
+                    }]
+                },
+                options: chartOptions
+            });
+
+            // Wet Recipe Chart
+            new Chart(document.getElementById('wetRecipeChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['えごまの葉(60%)', '煎りごま(15%)', 'ごま油(12%)', '白梅酢(7%)', '岩塩(6%)'],
+                    datasets: [{
+                        data: [60, 15, 12, 7, 6],
+                        backgroundColor: ['#4d7c0f', '#a3e635', '#f59e0b', '#ec4899', '#94a3b8'],
+                        hoverOffset: 15
+                    }]
+                },
+                options: chartOptions
+            });
+        });
+
+        // Simple Nav active state logic
+        window.addEventListener('scroll', () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            document.querySelectorAll(".nav-link").forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
